@@ -17,15 +17,15 @@ static int keyboard_scancode_to_char(uint8_t scancode)
     {
         case 0x01: return 0;
         case 0x02: return '&';
-        case 0x03: return 'e';
+        case 0x03: return 0x82;  // é (CP437)
         case 0x04: return '"';
         case 0x05: return '\'';
         case 0x06: return '(';
         case 0x07: return '-';
-        case 0x08: return 'e';
+        case 0x08: return 0x8A;  // è (CP437)
         case 0x09: return '_';
-        case 0x0A: return 'c';
-        case 0x0B: return 'a';
+        case 0x0A: return 0x87;  // ç (CP437)
+        case 0x0B: return 0x85;  // à (CP437)
         case 0x0C: return ')';
         case 0x0D: return '=';
         case 0x0E: return '\b';
@@ -69,7 +69,7 @@ static int keyboard_scancode_to_char(uint8_t scancode)
         case 0x35: return '!';
         case 0x39: return ' ';
         case 0x56: return '>';
-        default: print_hex(scancode); print_str("\n");
+        default:
             return 0;
     }
 }
@@ -139,6 +139,10 @@ static void keyboard_callback(registers_t *regs)
         if (scancode >= 0x02 && scancode <= 0x0B)
         {
             c = keyboard_number[scancode - 0x02];
+        }
+        else if (scancode == 0x2B)
+        {
+            c = '>';
         }
     }
 

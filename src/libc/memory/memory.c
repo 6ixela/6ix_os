@@ -21,6 +21,28 @@ void *memcpy(void *destination, const void *source, uint32_t num)
     return destination;
 }
 
+void *memmove(void *destination, const void *source, uint32_t num)
+{
+    uint8_t *dest = destination;
+    const uint8_t *src = source;
+
+    if (dest < src)
+    {
+        for (uint32_t i = 0; i < num; i++)
+        {
+            dest[i] = src[i];
+        }
+    }
+    else if (dest > src)
+    {
+        for (int32_t i = num - 1; i >= 0; i--)
+        {
+            dest[i] = src[i];
+        }
+    }
+    return destination;
+}
+
 int memcmp(const void * ptr1, const void * ptr2, uint32_t num)
 {
     const uint8_t *p1 = ptr1;

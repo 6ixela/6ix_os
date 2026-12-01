@@ -85,7 +85,7 @@ void init_idt()
 
 
     set_idt(128, (uint32_t)isr128, 0x08, 0xEE);
-    set_idt(177, (uint32_t)isr177, 0x08, 0x8E); //System calls
+    set_idt(177, (uint32_t)isr177, 0x08, 0x8E); // Reserved / unused
 
     idt_flush((uint32_t)&idt_ptr);
 }

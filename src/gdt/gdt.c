@@ -52,7 +52,7 @@ typedef struct tss_entry
     uint16_t iomap_base;
 } __attribute__((packed)) tss_entry_t;
 
-typedef char tss_entry_must_be_104_bytes[(sizeof(tss_entry_t) == 104) ? 1 : -1];
+_Static_assert(sizeof(tss_entry_t) == 104, "TSS must be 104 bytes");
 
 static gdt_entry_t gdt[GDT_ENTRY_COUNT];
 static gdt_pointer_t gdt_pointer;

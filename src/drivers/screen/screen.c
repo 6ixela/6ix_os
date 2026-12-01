@@ -120,7 +120,6 @@ void print_str(char* str)
     {
         print_char(str[i]);
     }
-    move_cursor();
 }
 
 void clear_screen()
